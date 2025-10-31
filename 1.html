@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Mahasiswa jQuery</title>
+
+    <!--Memuat library jQuery -->
+    <script src="jquery-3.7.1.min.js"></script>
+    <!-- Menghubungkan file JavaScript eksternal -->
+    <script src="script.js" defer></script>
+
+    <style>
+        /*Gaya Umum Halaman*/
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #edf0e9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        /*Kontainer Utama*/
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin-top: 40px;
+            background: rgb(244, 240, 240);
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /*Bagian Header*/
+        header {
+            background-color: hsl(319, 53%, 88%);
+            color: rgb(11, 8, 8);
+            padding: 25px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /*Konten Utama Dua Kolom*/
+        .content {
+            display: flex;
+            justify-content: space-between;
+            width: 90%;
+            padding: 20px;
+            gap: 30px;
+        }
+
+        .left-side, .right-side {
+            flex: 1;
+        }
+
+        .biodata {
+            margin-top: 20px;
+        }
+
+        .foto img {
+            width: 150px;
+            border-radius: 10px;
+            transition: 0.4s;
+        }
+
+        h3 {
+            color: #0b0708;
+            border-bottom: 2px solid hsl(319, 53%, 88%);
+            padding-bottom: 5px;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        /*Area Tombol*/
+        .button-area {
+            padding: 20px;
+            text-align: center;
+        }
+
+        button {
+            background-color: hsl(319, 53%, 88%);
+            color: rgb(7, 6, 6);
+            border: none;
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #allButtons {
+            display: none;
+            margin-top: 15px;
+        }
+
+        /*Form Edit isi*/
+        #formEdit {
+            display: none;
+            background-color: #ffeef0;
+            border: 1px solid #542b31;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        #formEdit input {
+            display: block;
+            width: 95%;
+            margin: 6px auto;
+            padding: 6px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        /*Form Kanan*/
+        #formKanan textarea {
+            width: 95%;
+            margin: 6px auto;
+            display: block;
+            padding: 6px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1 id="nama">Nurpia Cahaya Ramadani</h1>
+            <p>Mahasiswa Universitas 'Aisyiyah Yogyakarta</p>
+        </header>
+
+        <div class="content">
+            <!-- Kiri: Foto dan isi -->
+            <div class="left-side">
+                <div class="foto">
+                    <img src="IMG_0383.JPG" alt="Foto Profil">
+                </div>
+
+                <div class="isi">
+                    <p><strong>Tempat, Tanggal Lahir:</strong> <span id="lahir">Swiss, 27 Oktober 2006</span></p>
+                    <p><strong>Alamat:</strong> <span id="alamat">Bahnhofstrasse</span></p>
+                    <p><strong>Email:</strong> <span id="email">nurpia@gmail.com</span></p>
+                    <p><strong>Telepon:</strong> <span id="telepon">085021932567</span></p>
+                </div>
+
+                <!--Form Ubah Biodata -->
+                <div id="formEdit">
+                    <h4>Ubah isi</h4>
+                    <input type="text" id="inputLahir" placeholder="Tempat, Tanggal Lahir">
+                    <input type="text" id="inputAlamat" placeholder="Alamat">
+                    <input type="text" id="inputEmail" placeholder="Email">
+                    <input type="text" id="inputTelepon" placeholder="Telepon">
+                    <button id="simpan">Simpan</button>
+                </div>
+            </div>
+
+            <!--Kanan: Tentang & Pendidikan -->
+            <div class="right-side">
+                <div class="section" id="tentang">
+                    <h3>Tentang Saya</h3>
+                    <p>Saya seorang mahasiswa yang memiliki kemampuan dalam mendesain berbagai media promosi serta memahami software desain seperti Photoshop dan Corel Draw.</p>
+                </div>
+
+                <div class="section" id="pendidikan">
+                    <h3>Riwayat Pendidikan</h3>
+                    <ul>
+                        <li>SD Inpres Negeri 1 Mamuju (2012–2018)</li>
+                        <li>MTS Negeri 1 Mamuju (2018–2021)</li>
+                        <li>MAN 1 Mamuju (2021–2024)</li>
+                        <li>Universitas 'Aisyiyah Yogyakarta (2024–Sekarang)</li>
+                    </ul>
+                </div>
+
+                <!--Form Ubah Tentang & Pendidikan-->
+                <div id="formKanan" style="display:none; background-color:#ffeef0; border:1px solid #542b31; padding:15px; border-radius:10px; margin-top:10px;">
+                    <h4>Ubah Tentang Saya & Riwayat Pendidikan</h4>
+                    <textarea id="inputTentang" rows="3" placeholder="Tulis tentang kamu..."></textarea>
+                    <textarea id="inputPendidikan" rows="5" placeholder="Tulis ulang daftar pendidikan (pisahkan baris dengan Enter)"></textarea>
+                    <button id="simpanKanan">Simpan Perubahan</button>
+                </div>
+            </div>
+        </div>
+
+        <!--Tombol Interaktif-->
+        <div class="button-area">
+            <button id="btnShowAll">Tampilkan Semua Tombol</button>
+            <div id="allButtons">
+                <button id="btnCss">Ubah Warna</button>
+                <button id="btnText">Ubah Nama</button>
+                <button id="btnHtml">Ubah Isi</button>
+                <button id="btnHide">Sembunyikan Foto</button>
+                <button id="btnShow">Tampilkan Foto</button>
+                <button id="btnToggle">Toggle Pendidikan</button>
+                <button id="btnFadeIn">Fade In Tentang Saya</button>
+                <button id="btnFadeOut">Fade Out Tentang Saya</button>
+                <button id="btnSlideUp">Slide Up Header</button>
+                <button id="btnSlideDown">Slide Down Header</button>
+                <button id="btnAnimasi">Animasi Foto</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
